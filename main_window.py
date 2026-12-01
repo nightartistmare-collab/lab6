@@ -14,6 +14,10 @@ from PyQt6.QtWidgets import (
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
+        self.init_ui()
+        self.connect_signals()
+
+    def init_ui(self):
         self.setWindowTitle("Менеджер задач")
         self.resize(500, 400)
 
@@ -44,6 +48,7 @@ class MainWindow(QMainWindow):
         layout.addLayout(buttons_layout)
         layout.addWidget(self.counter_label)
 
+    def connect_signals(self):
         self.add_button.clicked.connect(self.add_task)
         self.task_input.returnPressed.connect(self.add_task)
         self.delete_button.clicked.connect(self.delete_task)
