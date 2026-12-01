@@ -46,6 +46,7 @@ class MainWindow(QMainWindow):
 
         self.add_button.clicked.connect(self.add_task)
         self.task_input.returnPressed.connect(self.add_task)
+        self.delete_button.clicked.connect(self.delete_task)
 
     def add_task(self):
         task = self.task_input.text().strip()
@@ -55,3 +56,11 @@ class MainWindow(QMainWindow):
 
         self.task_list.addItem(task)
         self.task_input.clear()
+
+    def delete_task(self):
+        row = self.task_list.currentRow()
+        if row == -1:
+            QMessageBox.warning(self, "Задача не выбрана", "Выберите задачу для удаления")
+            return
+
+        self.task_list.takeItem(row)
