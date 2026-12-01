@@ -42,3 +42,13 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.task_list)
         layout.addLayout(buttons_layout)
         layout.addWidget(self.counter_label)
+
+        self.add_button.clicked.connect(self.add_task)
+
+    def add_task(self):
+        task = self.task_input.text().strip()
+        if not task:
+            return
+
+        self.task_list.addItem(task)
+        self.task_input.clear()
