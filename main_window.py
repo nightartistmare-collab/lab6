@@ -1,4 +1,5 @@
 from PyQt6.QtWidgets import (
+    QHBoxLayout,
     QLabel,
     QLineEdit,
     QListWidget,
@@ -26,11 +27,18 @@ class MainWindow(QMainWindow):
 
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
+
+        input_layout = QHBoxLayout()
+        input_layout.addWidget(self.task_input)
+        input_layout.addWidget(self.add_button)
+
+        buttons_layout = QHBoxLayout()
+        buttons_layout.addWidget(self.delete_button)
+        buttons_layout.addWidget(self.clear_button)
+
         layout = QVBoxLayout(central_widget)
         layout.addWidget(self.task_label)
-        layout.addWidget(self.task_input)
-        layout.addWidget(self.add_button)
+        layout.addLayout(input_layout)
         layout.addWidget(self.task_list)
-        layout.addWidget(self.delete_button)
-        layout.addWidget(self.clear_button)
+        layout.addLayout(buttons_layout)
         layout.addWidget(self.counter_label)
