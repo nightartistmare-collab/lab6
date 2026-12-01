@@ -4,6 +4,7 @@ from PyQt6.QtWidgets import (
     QLineEdit,
     QListWidget,
     QMainWindow,
+    QMessageBox,
     QPushButton,
     QVBoxLayout,
     QWidget,
@@ -48,6 +49,7 @@ class MainWindow(QMainWindow):
     def add_task(self):
         task = self.task_input.text().strip()
         if not task:
+            QMessageBox.warning(self, "Пустая задача", "Введите название задачи")
             return
 
         self.task_list.addItem(task)
